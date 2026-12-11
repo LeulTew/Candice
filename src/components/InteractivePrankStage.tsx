@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Heart, Lock, ShieldAlert, Unlock, X } from 'lucide-react';
 import type { PrankDeck } from '../data/pranks';
@@ -6,7 +6,7 @@ import { KineticText } from './KineticText';
 import { ThreeStage } from './ThreeStage';
 import { ScratchCard } from './ScratchCard';
 import { BreakingNewsPrank, CaptchaTrap, FakeSwipeTrap } from './ResearchPranks';
-import { playDodge, playFanfare, playGlitch, playLaugh, playPop, playSadTrombone } from '../utils/sound';
+import { playDodge, playFanfare, playGlitch, playLaugh, playPop, playSadTrombone, stopAllSounds } from '../utils/sound';
 
 interface InteractivePrankStageProps {
   deck: PrankDeck;
@@ -37,6 +37,12 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
 
   // Unbox 3D state
   const [taps, setTaps] = useState(0);
+
+  useEffect(() => {
+    return () => {
+      stopAllSounds();
+    };
+  }, []);
 
   const fireConfetti = (kind: 'laugh' | 'trombone' | 'fanfare' = 'laugh') => {
     if (kind === 'laugh') playLaugh();

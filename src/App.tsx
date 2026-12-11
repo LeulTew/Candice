@@ -9,7 +9,8 @@ import { InteractivePrankStage } from './components/InteractivePrankStage';
 import { CustomPrankModal } from './components/CustomPrankModal';
 import { TiltSpotlightCard } from './components/ui/TiltSpotlightCard';
 import { BorderBeam } from './components/ui/BorderBeam';
-import { setSoundMuted } from './utils/sound';
+import { DepthParallaxStage } from './components/DepthParallaxStage';
+import { setSoundMuted, stopAllSounds } from './utils/sound';
 
 export function App() {
   const [activeDeck, setActiveDeck] = useState<PrankDeck | null>(null);
@@ -34,6 +35,7 @@ export function App() {
   };
 
   const exitDeck = () => {
+    stopAllSounds();
     setActiveDeck(null);
     setHoveredShader('silk');
     setHoveredScene('scenes/hero-stage.webp');
@@ -54,13 +56,12 @@ export function App() {
 
   return (
     <div className="relative min-h-[100dvh] flex flex-col justify-between px-5 sm:px-10 lg:px-16 py-6 sm:py-10 max-w-7xl mx-auto">
-      <ShaderBackdrop theme={hoveredShader} intensity={1.15} />
-      <img
-        src={`${import.meta.env.BASE_URL}${hoveredScene}`}
-        alt=""
-        aria-hidden="true"
-        className="fixed inset-0 z-0 h-full w-full object-cover opacity-55 mix-blend-screen transition-opacity duration-500 pointer-events-none"
-      />
+      <ShaderBackdrop theme={hoveredShader} intensity={1.35} />
+      <DepthParallaxStage
+        sceneBg={hoveredScene}
+        fgCutout="assets/cutout-rose-uno.png"
+        bgOpacityClass="opacity-20"
+      >
 
       {/* Header */}
       <header className="relative z-10 flex items-center justify-between gap-2">
@@ -160,6 +161,7 @@ export function App() {
           }}
         />
       )}
+      </DepthParallaxStage>
     </div>
   );
 }

@@ -2,11 +2,18 @@ let audioCtx: AudioContext | null = null;
 let isMuted = false;
 let activeAudio: HTMLAudioElement | null = null;
 
+export function stopAllSounds() {
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio.currentTime = 0;
+    activeAudio = null;
+  }
+}
+
 export function setSoundMuted(muted: boolean) {
   isMuted = muted;
-  if (muted && activeAudio) {
-    activeAudio.pause();
-    activeAudio = null;
+  if (muted) {
+    stopAllSounds();
   }
 }
 
