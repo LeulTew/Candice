@@ -7,7 +7,7 @@ import { TrueFocusText } from './ui/TrueFocusText';
 import { ThreeStage } from './ThreeStage';
 import { VectorProp } from './VectorProp';
 import { DepthParallaxStage } from './DepthParallaxStage';
-import { playEvilLaugh, playGlitch, playLaugh, playPop, playRomanticChord, stopAllSounds } from '../utils/sound';
+import { playEvilLaugh, playGlitch, playLaugh, playPop, playRickRoll, playRomanticChord, stopAllSounds } from '../utils/sound';
 
 interface PresentationStageProps {
   deck: PrankDeck;
@@ -35,6 +35,7 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
       playEvilLaugh();
     } else {
       playLaugh();
+      playRickRoll(0.6);
     }
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;

@@ -6,7 +6,7 @@ import { KineticText } from './KineticText';
 import { ThreeStage } from './ThreeStage';
 import { ScratchCard } from './ScratchCard';
 import { BreakingNewsPrank, CaptchaTrap, FakeSwipeTrap, IMessageTrap } from './ResearchPranks';
-import { playDodge, playFanfare, playGlitch, playLaugh, playPop, playSadTrombone, stopAllSounds } from '../utils/sound';
+import { playDodge, playFanfare, playGlitch, playLaugh, playPop, playRickRoll, playSadTrombone, stopAllSounds } from '../utils/sound';
 
 interface InteractivePrankStageProps {
   deck: PrankDeck;
@@ -45,9 +45,15 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
   }, []);
 
   const fireConfetti = (kind: 'laugh' | 'trombone' | 'fanfare' = 'laugh') => {
-    if (kind === 'laugh') playLaugh();
-    else if (kind === 'trombone') playSadTrombone();
-    else playFanfare();
+    if (kind === 'laugh') {
+      playLaugh();
+      playRickRoll(0.6);
+    } else if (kind === 'trombone') {
+      playSadTrombone();
+    } else {
+      playFanfare();
+      playRickRoll(0.5);
+    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     confetti({
       particleCount: 95,
