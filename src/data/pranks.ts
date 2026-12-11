@@ -49,13 +49,13 @@ export const PRANK_DECKS: PrankDeck[] = [
       {
         headline: '1. No One ❤️',
         effect: 'type',
-        accentColor: '#fda4af',
+        accentColor: '#ffffff',
         visual: { kind: 'svg', variant: 'heart-pulse' },
       },
       {
         headline: '2. Candice',
         effect: 'scramble',
-        accentColor: '#fb7185',
+        accentColor: '#ffffff',
         visual: { kind: 'cutout', src: 'assets/cutout-rose-uno.png', alt: 'Glass rose and Uno reverse card' },
       },
       {
@@ -163,19 +163,19 @@ export const PRANK_DECKS: PrankDeck[] = [
       {
         headline: '1. You Are Too Cute',
         effect: 'type',
-        accentColor: '#bef264',
+        accentColor: '#ffffff',
         visual: { kind: 'none' },
       },
       {
         headline: '2. You Steal All My Hoodies',
         effect: 'scramble',
-        accentColor: '#fde047',
+        accentColor: '#fef08a',
         visual: { kind: '3d', model: 'skull-monolith' },
       },
       {
         headline: '3. Pay The Hoodie Tax: Fries Now 🍟',
         effect: 'slam',
-        accentColor: '#a3e635',
+        accentColor: '#d9f99d',
         visual: { kind: 'cutout', src: 'assets/cutout-skull-heart.png', alt: 'Zombie heart' },
         isPunchline: true,
       },

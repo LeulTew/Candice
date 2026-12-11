@@ -1,8 +1,13 @@
 let audioCtx: AudioContext | null = null;
 let isMuted = false;
+let activeAudio: HTMLAudioElement | null = null;
 
 export function setSoundMuted(muted: boolean) {
   isMuted = muted;
+  if (muted && activeAudio) {
+    activeAudio.pause();
+    activeAudio = null;
+  }
 }
 
 export function getSoundMuted() {
@@ -20,6 +25,49 @@ function getCtx(): AudioContext | null {
     audioCtx.resume().catch(() => {});
   }
   return audioCtx;
+}
+
+function playClip(file: string, volume = 0.75) {
+  if (isMuted || typeof window === 'undefined') return;
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio = null;
+  }
+  const audio = new Audio(`${import.meta.env.BASE_URL}audio/${file}`);
+  audio.volume = volume;
+  activeAudio = audio;
+  audio.play().catch(() => {});
+}
+
+export function playLaugh() {
+  playClip('cartoon-laugh.ogg', 0.8);
+}
+
+export function playEvilLaugh() {
+  playClip('evil-laugh.ogg', 0.75);
+}
+
+export function playSadTrombone() {
+  playClip('sad-trombone.ogg', 0.8);
+}
+
+export function playRomanticChord() {
+  const ctx = getCtx();
+  if (!ctx) return;
+  // Sweet warm major-9th arpeggio to lull her into false calm
+  const notes = [261.63, 329.63, 392.0, 493.88, 587.33];
+  notes.forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    const start = ctx.currentTime + i * 0.11;
+    osc.frequency.setValueAtTime(freq, start);
+    gain.gain.setValueAtTime(0.08, start);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.9);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + 0.92);
+  });
 }
 
 export function playPop() {

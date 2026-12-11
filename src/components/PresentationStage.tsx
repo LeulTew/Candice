@@ -5,7 +5,7 @@ import type { PrankDeck } from '../data/pranks';
 import { KineticText } from './KineticText';
 import { ThreeStage } from './ThreeStage';
 import { VectorProp } from './VectorProp';
-import { playFanfare, playPop } from '../utils/sound';
+import { playEvilLaugh, playGlitch, playLaugh, playPop, playRomanticChord } from '../utils/sound';
 
 interface PresentationStageProps {
   deck: PrankDeck;
@@ -23,7 +23,11 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
   const isLast = index === deck.slides.length - 1;
 
   const firePunchline = useCallback(() => {
-    playFanfare();
+    if (deck.id === 'breakup-horror') {
+      playEvilLaugh();
+    } else {
+      playLaugh();
+    }
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
     confetti({
@@ -32,20 +36,25 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
       origin: { y: 0.62 },
       colors: [deck.accent, '#ffffff', '#f43f5e', '#facc15'],
     });
-  }, [deck.accent]);
+  }, [deck.accent, deck.id]);
 
   const next = useCallback(() => {
     setIndex((prev) => {
       if (prev >= deck.slides.length - 1) return prev;
       const nxt = prev + 1;
-      if (deck.slides[nxt]?.isPunchline) {
+      const nxtSlide = deck.slides[nxt];
+      if (nxtSlide?.isPunchline) {
         setTimeout(firePunchline, 180);
+      } else if (deck.id === 'candice' && nxt === 1) {
+        playRomanticChord();
+      } else if (deck.id === 'candice' && nxt === 2) {
+        playGlitch();
       } else {
         playPop();
       }
       return nxt;
     });
-  }, [deck.slides, firePunchline]);
+  }, [deck.id, deck.slides, firePunchline]);
 
   const prev = useCallback(() => {
     setIndex((i) => Math.max(0, i - 1));
@@ -129,7 +138,7 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
           className="fixed inset-0 z-0 h-full w-full object-cover opacity-55 mix-blend-screen pointer-events-none"
         />
       )}
-      <div aria-hidden="true" className="fixed inset-0 z-0 bg-black/30 pointer-events-none" />
+      <div aria-hidden="true" className="fixed inset-0 z-0 bg-black/50 pointer-events-none" />
 
       {/* Top Bar */}
       <header className="relative z-20 flex items-center justify-between gap-4">
@@ -184,7 +193,7 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
         )}
 
         <div
-          className="relative z-20 px-2"
+          className="relative z-20 px-6 py-4 sm:px-9 sm:py-6 rounded-3xl bg-black/60 backdrop-blur-md border border-white/15 shadow-2xl"
           style={{ transform: `translate3d(${-parallax.x * 0.25}px, ${-parallax.y * 0.25}px, 0)` }}
         >
           {slide.subline && (
