@@ -63,7 +63,7 @@ export const PRANK_DECKS: PrankDeck[] = [
         subline: 'GOTTEM',
         effect: 'slam',
         accentColor: '#ffffff',
-        visual: { kind: 'svg', variant: 'uno-card' },
+        visual: { kind: 'cutout', src: 'assets/cutout-laugh-cat.png', alt: 'Laughing tuxedo cat in sunglasses' },
         isPunchline: true,
       },
     ],
@@ -302,7 +302,7 @@ export const PRANK_DECKS: PrankDeck[] = [
     mode: 'imessage',
     fontClass: 'font-sans',
     shader: 'aurora',
-    sceneBg: 'scenes/cyber-vault.webp',
+    sceneBg: 'scenes/neon-heart.webp',
     accent: '#38bdf8',
     slides: [
       {

@@ -34,6 +34,17 @@ export function App() {
     setSoundMuted(next);
   };
 
+  const [enteringDeck, setEnteringDeck] = useState<PrankDeck | null>(null);
+
+  const launchDeck = (deck: PrankDeck) => {
+    setHoveredShader(deck.shader);
+    setHoveredScene(deck.sceneBg);
+    setEnteringDeck(deck);
+    window.setTimeout(() => {
+      setEnteringDeck(null);
+      setActiveDeck(deck);
+    }, 320);
+  };
   const exitDeck = () => {
     stopAllSounds();
     setActiveDeck(null);
@@ -60,8 +71,14 @@ export function App() {
       <DepthParallaxStage
         sceneBg={hoveredScene}
         bgOpacityClass="opacity-15"
+        enableScrollDive
+        stepKey={enteringDeck ? enteringDeck.id : 'home'}
       >
-      <div className="min-h-[100dvh] flex flex-col justify-between px-5 sm:px-10 lg:px-16 py-6 sm:py-10 max-w-7xl mx-auto">
+      <div
+        className={`min-h-[100dvh] flex flex-col justify-between px-5 sm:px-10 lg:px-16 py-6 sm:py-10 max-w-7xl mx-auto transition-[transform,opacity] duration-300 ease-in ${
+          enteringDeck ? 'scale-110 opacity-0' : 'scale-100 opacity-100'
+        }`}
+      >
 
       {/* Header */}
       <header className="relative z-10 flex items-center justify-between gap-2">
@@ -97,7 +114,7 @@ export function App() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => setActiveDeck(PRANK_DECKS[0])}
+              onClick={() => launchDeck(PRANK_DECKS[0])}
               className="inline-flex items-center gap-3 rounded-full bg-rose-500 px-7 py-4 min-h-[52px] text-base font-bold text-white shadow-xl hover:bg-rose-400 transition-colors"
             >
               <Play className="w-4 h-4 fill-current" />
@@ -125,7 +142,7 @@ export function App() {
               setHoveredShader(deck.shader);
               setHoveredScene(deck.sceneBg);
             }}
-            onClick={() => setActiveDeck(deck)}
+            onClick={() => launchDeck(deck)}
             className="group text-left rounded-3xl border border-white/20 bg-black/45 backdrop-blur-xl p-5 min-h-[164px] flex flex-col justify-between hover:border-white/45"
           >
             {idx === 0 && <BorderBeam color={deck.accent} />}

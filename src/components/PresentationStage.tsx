@@ -183,8 +183,9 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-5xl mx-auto w-full gap-6 sm:gap-8">
         {slide.visual.kind !== 'none' && (
           <div
-            className="relative flex items-center justify-center w-full max-w-[320px] sm:max-w-[400px] h-[210px] sm:h-[290px] pointer-events-none transition-transform duration-200 ease-out"
-            style={{ transform: `translate3d(${parallax.x * 0.6}px, ${parallax.y * 0.6}px, 0)` }}
+            key={`vis-${deck.id}-${index}`}
+            className="relative flex items-center justify-center w-full max-w-[320px] sm:max-w-[400px] h-[210px] sm:h-[290px] pointer-events-none transition-transform duration-300 ease-out"
+            style={{ transform: `translate3d(${parallax.x * 0.85}px, ${parallax.y * 0.85}px, 0) scale(1)` }}
           >
             {slide.visual.kind === '3d' && <ThreeStage model={slide.visual.model} />}
             {slide.visual.kind === 'cutout' && (

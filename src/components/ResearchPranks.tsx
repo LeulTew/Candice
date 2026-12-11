@@ -133,11 +133,18 @@ export function BreakingNewsPrank({ onPunchline }: TrapProps) {
         </div>
 
         <div className="p-7 sm:p-10 text-center space-y-6">
-          {beat >= 3 && (
+          {beat >= 3 && beat < 4 && (
             <img
-              src={`${import.meta.env.BASE_URL}scenes/snooping-reveal.webp`}
-              alt="Wanted suspect"
+              src={`${import.meta.env.BASE_URL}scenes/cat-shocked.webp`}
+              alt="Shocked suspect"
               className="w-56 sm:w-64 mx-auto rounded-2xl border-2 border-red-500 shadow-xl"
+            />
+          )}
+          {beat === 4 && (
+            <img
+              src={`${import.meta.env.BASE_URL}assets/cutout-coffee-cup.png`}
+              alt="Iced coffee reward"
+              className="w-36 sm:w-44 mx-auto animate-float-slow drop-shadow-2xl"
             />
           )}
           <KineticText
@@ -278,11 +285,18 @@ export function IMessageTrap({ onPunchline }: TrapProps) {
       )}
 
       {phase === 'done' && (
-        <KineticText
-          text="Pranked! Just wanted your attention. 😂"
-          effect="slam"
-          className="font-display text-4xl sm:text-5xl font-extrabold text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.9)]"
-        />
+        <div className="space-y-4">
+          <img
+            src={`${import.meta.env.BASE_URL}assets/cutout-laugh-cat.png`}
+            alt="Laughing cat"
+            className="w-44 sm:w-52 mx-auto animate-float-slow drop-shadow-2xl"
+          />
+          <KineticText
+            text="Pranked! Just wanted your attention. 😂"
+            effect="slam"
+            className="font-display text-4xl sm:text-5xl font-extrabold text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.9)]"
+          />
+        </div>
       )}
     </main>
   );

@@ -5,6 +5,7 @@ import type { PrankDeck } from '../data/pranks';
 import { KineticText } from './KineticText';
 import { ThreeStage } from './ThreeStage';
 import { ScratchCard } from './ScratchCard';
+import { DepthParallaxStage } from './DepthParallaxStage';
 import { BreakingNewsPrank, CaptchaTrap, FakeSwipeTrap, IMessageTrap } from './ResearchPranks';
 import { playDodge, playFanfare, playGlitch, playLaugh, playPop, playRickRoll, playSadTrombone, stopAllSounds } from '../utils/sound';
 
@@ -102,18 +103,12 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
 
   return (
     <div className="stage-dvh relative w-full overflow-hidden flex flex-col justify-between px-5 sm:px-12 py-5 sm:py-8">
-      {/* Nano Banana Scene Backdrop blended over Shadertoy */}
-      <img
-        src={`${import.meta.env.BASE_URL}${deck.sceneBg}`}
-        alt=""
-        aria-hidden="true"
-        className={`fixed inset-0 z-0 h-full w-full object-cover transition-[opacity,filter,transform] duration-700 pointer-events-none ${
-          deck.mode === 'whois' && !revealed
-            ? 'blur-2xl scale-110 opacity-85'
-            : 'opacity-55 mix-blend-screen'
-        }`}
-      />
-      <div aria-hidden="true" className="fixed inset-0 z-0 bg-black/35 pointer-events-none" />
+      <DepthParallaxStage
+        sceneBg={deck.sceneBg}
+        bgOpacityClass={deck.mode === 'whois' && !revealed ? 'opacity-80 blur-2xl' : 'opacity-45'}
+        stepKey={`${deck.id}-${revealed}-${crashPhase}-${taps}`}
+      >
+      <div className="flex flex-col justify-between h-full">
 
       {/* Top Exit Bar */}
       <header className="relative z-20 flex items-center justify-between">
@@ -182,6 +177,11 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
             </>
           ) : (
             <div className="space-y-4">
+              <img
+                src={`${import.meta.env.BASE_URL}scenes/surprised-cat.webp`}
+                alt="Surprised cat"
+                className="w-40 sm:w-48 mx-auto rounded-2xl border-2 border-emerald-400/50 shadow-2xl"
+              />
               <KineticText
                 text="Smart choice. Fries on me tonight."
                 effect="slam"
@@ -366,6 +366,8 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
           Back to Prank Studio
         </button>
       </footer>
+      </div>
+      </DepthParallaxStage>
     </div>
   );
 }
