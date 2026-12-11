@@ -1,0 +1,6 @@
+box_body = box(0.95, 0.95, 0.78) | bevel(all, 0.045, segs=2) | align_z0(0) | mat("velvet", color=(0.09, 0.07, 0.14), metallic=0.15, roughness=0.65)
+lid = box(1.04, 1.04, 0.18) | bevel(all, 0.035, segs=2) | align_z0(0.76) | mat("lid", color=(0.14, 0.10, 0.22), metallic=0.25, roughness=0.5)
+ribbon_x = box(1.07, 0.16, 0.97) | bevel(top_rim, 0.02, segs=1) | align_z0(0.0) | mat("ribbon", color=(0.98, 0.22, 0.55), metallic=0.75, roughness=0.2, emissive=(0.18, 0.02, 0.10))
+ribbon_y = box(0.16, 1.07, 0.97) | bevel(top_rim, 0.02, segs=1) | align_z0(0.0) | mat("ribbon", color=(0.98, 0.22, 0.55), metallic=0.75, roughness=0.2, emissive=(0.18, 0.02, 0.10))
+bow_l = torus(0.18, 0.045) | rot(70, 0, 35) | move(-0.14, 0, 1.04) | mat("bow", color=(1.0, 0.35, 0.65), metallic=0.8, roughness=0.18)
+bow_r = torus(0.18, 0.045) | rot(70, 0, -35) | move(0.14, 0, 1.04) | mat("bow", color=(1.0, 0.35, 0.65), metallic=0.8, roughness=0.18)

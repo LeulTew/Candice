@@ -1,0 +1,20 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+
+# Infused skills, rules, and harness artifacts (keep local only, never push)
+.agents/
+.claude/
+.codex/
+.cursor/
+.opencode/
+.github/instructions/
+.github/copilot-instructions.md
+AGENTS.md
+CLAUDE.md
+CODEX.md
+GEMINI.md
+.DS_Store
