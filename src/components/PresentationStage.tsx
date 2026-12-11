@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti';
 import { ChevronLeft, ChevronRight, Maximize2, RotateCcw, X } from 'lucide-react';
 import type { PrankDeck } from '../data/pranks';
 import { KineticText } from './KineticText';
+import { TrueFocusText } from './ui/TrueFocusText';
 import { ThreeStage } from './ThreeStage';
 import { VectorProp } from './VectorProp';
 import { playEvilLaugh, playGlitch, playLaugh, playPop, playRomanticChord } from '../utils/sound';
@@ -205,13 +206,22 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
             </div>
           )}
 
-          <KineticText
-            key={`${deck.id}-${index}`}
-            text={slide.headline}
-            effect={slide.effect}
-            className={`${deck.fontClass} text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight max-w-4xl mx-auto [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_1px_4px_rgba(0,0,0,0.95)]`}
-            style={{ color: slide.accentColor }}
-          />
+          {slide.effect === 'focus-brackets' ? (
+            <TrueFocusText
+              key={`${deck.id}-${index}`}
+              text={slide.headline}
+              accentColor={deck.accent}
+              className={`${deck.fontClass} text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight max-w-4xl mx-auto [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_1px_4px_rgba(0,0,0,0.95)]`}
+            />
+          ) : (
+            <KineticText
+              key={`${deck.id}-${index}`}
+              text={slide.headline}
+              effect={slide.effect}
+              className={`${deck.fontClass} text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight max-w-4xl mx-auto [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_1px_4px_rgba(0,0,0,0.95)]`}
+              style={{ color: slide.accentColor }}
+            />
+          )}
         </div>
       </main>
 

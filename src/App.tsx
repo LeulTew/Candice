@@ -7,6 +7,8 @@ import { KineticText } from './components/KineticText';
 import { PresentationStage } from './components/PresentationStage';
 import { InteractivePrankStage } from './components/InteractivePrankStage';
 import { CustomPrankModal } from './components/CustomPrankModal';
+import { TiltSpotlightCard } from './components/ui/TiltSpotlightCard';
+import { BorderBeam } from './components/ui/BorderBeam';
 import { setSoundMuted } from './utils/sound';
 
 export function App() {
@@ -31,14 +33,20 @@ export function App() {
     setSoundMuted(next);
   };
 
+  const exitDeck = () => {
+    setActiveDeck(null);
+    setHoveredShader('silk');
+    setHoveredScene('scenes/hero-stage.webp');
+  };
+
   if (activeDeck) {
     return (
       <>
         <ShaderBackdrop theme={activeDeck.shader} intensity={1.15} />
         {activeDeck.mode === 'slides' ? (
-          <PresentationStage deck={activeDeck} onExit={() => setActiveDeck(null)} />
+          <PresentationStage deck={activeDeck} onExit={exitDeck} />
         ) : (
-          <InteractivePrankStage deck={activeDeck} onExit={() => setActiveDeck(null)} />
+          <InteractivePrankStage deck={activeDeck} onExit={exitDeck} />
         )}
       </>
     );
@@ -103,11 +111,11 @@ export function App() {
       </section>
 
       {/* Prank Decks Grid with Scene Previews */}
-      <section aria-label="Prank decks" className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-6">
-        {PRANK_DECKS.map((deck) => (
-          <button
+      <section aria-label="Prank decks" className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-6">
+        {PRANK_DECKS.map((deck, idx) => (
+          <TiltSpotlightCard
             key={deck.id}
-            type="button"
+            spotlightColor={`${deck.accent}38`}
             onMouseEnter={() => {
               setHoveredShader(deck.shader);
               setHoveredScene(deck.sceneBg);
@@ -117,8 +125,9 @@ export function App() {
               setHoveredScene(deck.sceneBg);
             }}
             onClick={() => setActiveDeck(deck)}
-            className="group relative overflow-hidden text-left rounded-3xl border border-white/20 bg-black/45 backdrop-blur-xl p-6 min-h-[168px] flex flex-col justify-between hover:border-white/45 transition-colors duration-200"
+            className="group text-left rounded-3xl border border-white/20 bg-black/45 backdrop-blur-xl p-5 min-h-[164px] flex flex-col justify-between hover:border-white/45"
           >
+            {idx === 0 && <BorderBeam color={deck.accent} />}
             <img
               src={`${import.meta.env.BASE_URL}${deck.sceneBg}`}
               alt=""
@@ -135,10 +144,10 @@ export function App() {
               <ArrowUpRight className="w-5 h-5 text-white/75 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>
 
-            <h2 className={`relative z-10 ${deck.fontClass} text-2xl sm:text-3xl font-bold text-white mt-4 leading-tight drop-shadow-md`}>
+            <h2 className={`relative z-10 ${deck.fontClass} text-xl sm:text-2xl font-bold text-white mt-4 leading-tight drop-shadow-md`}>
               {deck.title}
             </h2>
-          </button>
+          </TiltSpotlightCard>
         ))}
       </section>
 

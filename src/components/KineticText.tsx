@@ -40,9 +40,14 @@ export function KineticText({ text, effect, className = '', style }: KineticText
           { yPercent: 0, opacity: 1, duration: 0.72, stagger: 0.055, ease: 'power4.out' }
         );
       } else if (effect === 'type') {
-        const chars = Array.from(text);
-        el.innerHTML = chars
-          .map((c) => `<span class="kc opacity-0">${c === ' ' ? '&nbsp;' : c}</span>`)
+        const words = text.split(' ');
+        el.innerHTML = words
+          .map(
+            (w) =>
+              `<span class="inline-block whitespace-nowrap mr-[0.26em]">${Array.from(w)
+                .map((c) => `<span class="kc opacity-0">${c}</span>`)
+                .join('')}</span>`
+          )
           .join('');
         gsap.to(el.querySelectorAll('.kc'), {
           opacity: 1,

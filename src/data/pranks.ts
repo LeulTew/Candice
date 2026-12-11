@@ -1,6 +1,6 @@
 export type ShaderTheme = 'silk' | 'bloodfog' | 'crt' | 'cyber' | 'aurora';
 export type TextEffect = 'stretch-rise' | 'type' | 'scramble' | 'slam' | 'focus-brackets';
-export type PrankMode = 'slides' | 'runaway' | 'whois' | 'crash' | 'unbox';
+export type PrankMode = 'slides' | 'runaway' | 'whois' | 'crash' | 'unbox' | 'scratch';
 
 export type SlideVisual =
   | { kind: '3d'; model: 'trophy-heart' | 'mystery-box' | 'skull-monolith' }
@@ -177,6 +177,63 @@ export const PRANK_DECKS: PrankDeck[] = [
         effect: 'slam',
         accentColor: '#d9f99d',
         visual: { kind: 'cutout', src: 'assets/cutout-skull-heart.png', alt: 'Zombie heart' },
+        isPunchline: true,
+      },
+    ],
+  },
+  {
+    id: 'wrapped',
+    title: '2026 Relationship Wrapped',
+    tag: 'WRAPPED',
+    mode: 'slides',
+    fontClass: 'font-display',
+    shader: 'aurora',
+    sceneBg: 'scenes/wrapped-stage.webp',
+    accent: '#4ade80',
+    slides: [
+      {
+        headline: 'Your 2026 Relationship Wrapped',
+        effect: 'stretch-rise',
+        accentColor: '#ffffff',
+        visual: { kind: '3d', model: 'trophy-heart' },
+      },
+      {
+        headline: 'Minutes Stealing My Fries: 42,069',
+        effect: 'type',
+        accentColor: '#4ade80',
+        visual: { kind: 'svg', variant: 'kpi-chart' },
+      },
+      {
+        headline: 'Top Genre: Leaving Me On Read',
+        effect: 'focus-brackets',
+        accentColor: '#facc15',
+        visual: { kind: 'cutout', src: 'assets/cutout-arcade-crown.png', alt: 'Crown' },
+      },
+      {
+        headline: 'Still My #1 Artist Forever.',
+        subline: 'TOP 0.001%',
+        effect: 'slam',
+        accentColor: '#ffffff',
+        visual: { kind: 'cutout', src: 'assets/cutout-rose-uno.png', alt: 'Rose' },
+        isPunchline: true,
+      },
+    ],
+  },
+  {
+    id: 'scratch-dinner',
+    title: 'Scratch-Off Date Night',
+    tag: 'SCRATCH CARD',
+    mode: 'scratch',
+    fontClass: 'font-display',
+    shader: 'silk',
+    sceneBg: 'scenes/scratch-gold.webp',
+    accent: '#facc15',
+    slides: [
+      {
+        headline: 'YOU PAY TONIGHT 💳',
+        effect: 'slam',
+        accentColor: '#facc15',
+        visual: { kind: 'none' },
         isPunchline: true,
       },
     ],

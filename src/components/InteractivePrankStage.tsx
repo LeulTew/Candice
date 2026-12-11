@@ -4,6 +4,7 @@ import { Heart, Lock, ShieldAlert, Unlock, X } from 'lucide-react';
 import type { PrankDeck } from '../data/pranks';
 import { KineticText } from './KineticText';
 import { ThreeStage } from './ThreeStage';
+import { ScratchCard } from './ScratchCard';
 import { playDodge, playFanfare, playGlitch, playLaugh, playPop, playSadTrombone } from '../utils/sound';
 
 interface InteractivePrankStageProps {
@@ -312,6 +313,22 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
               />
             </div>
           )}
+        </main>
+      )}
+
+      {/* SCRATCH-OFF DATE NIGHT */}
+      {deck.mode === 'scratch' && (
+        <main className="relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-2xl mx-auto w-full gap-6">
+          <KineticText
+            text="Who Pays For Dinner Tonight?"
+            effect="stretch-rise"
+            className="font-display text-3xl sm:text-5xl font-extrabold text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_1px_4px_rgba(0,0,0,0.95)]"
+          />
+          <ScratchCard
+            revealTitle="YOU DO 💳"
+            revealSubtitle="NO REFUNDS"
+            onComplete={() => fireConfetti('trombone')}
+          />
         </main>
       )}
 
