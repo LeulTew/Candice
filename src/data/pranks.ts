@@ -1,6 +1,6 @@
 export type ShaderTheme = 'silk' | 'bloodfog' | 'crt' | 'cyber' | 'aurora';
 export type TextEffect = 'stretch-rise' | 'type' | 'scramble' | 'slam' | 'focus-brackets';
-export type PrankMode = 'slides' | 'runaway' | 'whois' | 'crash' | 'unbox' | 'scratch';
+export type PrankMode = 'slides' | 'runaway' | 'whois' | 'crash' | 'unbox' | 'scratch' | 'captcha' | 'news' | 'swipe';
 
 export type SlideVisual =
   | { kind: '3d'; model: 'trophy-heart' | 'mystery-box' | 'skull-monolith' }
@@ -233,6 +233,63 @@ export const PRANK_DECKS: PrankDeck[] = [
         headline: 'YOU PAY TONIGHT 💳',
         effect: 'slam',
         accentColor: '#facc15',
+        visual: { kind: 'none' },
+        isPunchline: true,
+      },
+    ],
+  },
+  {
+    id: 'captcha-trap',
+    title: 'Security Check: Prove You’re Human',
+    tag: 'RECAPTCHA',
+    mode: 'captcha',
+    fontClass: 'font-sans',
+    shader: 'aurora',
+    sceneBg: 'scenes/hack-matrix.webp',
+    accent: '#38bdf8',
+    slides: [
+      {
+        headline: 'ERROR: Too cute to verify.',
+        effect: 'slam',
+        accentColor: '#38bdf8',
+        visual: { kind: 'none' },
+        isPunchline: true,
+      },
+    ],
+  },
+  {
+    id: 'breaking-news',
+    title: 'BREAKING NEWS: Local Suspect',
+    tag: 'LIVE TV',
+    mode: 'news',
+    fontClass: 'font-display',
+    shader: 'bloodfog',
+    sceneBg: 'scenes/horror-moon.webp',
+    accent: '#ef4444',
+    slides: [
+      {
+        headline: 'Wanted for stealing all blankets.',
+        effect: 'slam',
+        accentColor: '#ef4444',
+        visual: { kind: 'none' },
+        isPunchline: true,
+      },
+    ],
+  },
+  {
+    id: 'fake-swipe',
+    title: '5 Things I Adore About You',
+    tag: 'FAKE SWIPE',
+    mode: 'swipe',
+    fontClass: 'font-display',
+    shader: 'silk',
+    sceneBg: 'scenes/hero-stage.webp',
+    accent: '#f472b6',
+    slides: [
+      {
+        headline: 'Gotcha. Slide six never existed.',
+        effect: 'slam',
+        accentColor: '#f472b6',
         visual: { kind: 'none' },
         isPunchline: true,
       },

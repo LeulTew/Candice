@@ -5,6 +5,7 @@ import type { PrankDeck } from '../data/pranks';
 import { KineticText } from './KineticText';
 import { ThreeStage } from './ThreeStage';
 import { ScratchCard } from './ScratchCard';
+import { BreakingNewsPrank, CaptchaTrap, FakeSwipeTrap } from './ResearchPranks';
 import { playDodge, playFanfare, playGlitch, playLaugh, playPop, playSadTrombone } from '../utils/sound';
 
 interface InteractivePrankStageProps {
@@ -12,7 +13,14 @@ interface InteractivePrankStageProps {
   onExit: () => void;
 }
 
-const NO_TAUNTS = ['No, still mad 😠', 'Nice try', 'Too slow', 'Wrong button', 'Nope', 'Catch me'];
+const NO_TAUNTS = [
+  'No, still mad 😠',
+  'Are you sure?',
+  'Pookie please',
+  "Don't do this to me :(",
+  "You're breaking my heart",
+  "I'm gonna cry...",
+];
 
 export function InteractivePrankStage({ deck, onExit }: InteractivePrankStageProps) {
   // Runaway state
@@ -331,6 +339,10 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
           />
         </main>
       )}
+
+      {deck.mode === 'captcha' && <CaptchaTrap onPunchline={fireConfetti} />}
+      {deck.mode === 'news' && <BreakingNewsPrank onPunchline={fireConfetti} />}
+      {deck.mode === 'swipe' && <FakeSwipeTrap onPunchline={fireConfetti} />}
 
       <footer className="relative z-20 flex justify-center pb-[env(safe-area-inset-bottom)]">
         <button
