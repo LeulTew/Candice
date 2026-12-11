@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Radio, ShieldCheck, ChevronRight } from 'lucide-react';
+import { Check, MoreHorizontal, Radio, ShieldCheck, ChevronRight } from 'lucide-react';
 import { KineticText } from './KineticText';
 import { playGlitch, playPop } from '../utils/sound';
 
@@ -218,6 +218,68 @@ export function FakeSwipeTrap({ onPunchline }: TrapProps) {
       ) : (
         <KineticText
           text="Gotcha. Slide six never existed. 😂"
+          effect="slam"
+          className="font-display text-4xl sm:text-5xl font-extrabold text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.9)]"
+        />
+      )}
+    </main>
+  );
+}
+
+export function IMessageTrap({ onPunchline }: TrapProps) {
+  const [phase, setPhase] = useState<'chat' | 'update' | 'done'>('chat');
+
+  return (
+    <main className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto gap-5">
+      {phase === 'chat' && (
+        <div className="w-full rounded-3xl border border-white/15 bg-neutral-900/90 backdrop-blur-xl p-5 shadow-2xl space-y-4">
+          <div className="text-center text-xs font-medium text-white/60 pb-2 border-b border-white/10">
+            iMessage • Today 7:42 PM
+          </div>
+          <div className="flex flex-col items-start gap-2.5">
+            <div className="rounded-2xl rounded-bl-sm bg-neutral-800 px-4 py-2.5 text-sm text-white">
+              We need to talk.
+            </div>
+            <div className="rounded-2xl rounded-bl-sm bg-neutral-800 px-4 py-2 flex items-center">
+              <MoreHorizontal className="w-5 h-5 text-white/60 animate-pulse" />
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              playGlitch();
+              setPhase('update');
+            }}
+            className="w-full rounded-full bg-sky-500 text-white font-bold py-3.5 min-h-[48px] hover:bg-sky-400 transition-colors"
+          >
+            Open Message
+          </button>
+        </div>
+      )}
+
+      {phase === 'update' && (
+        <div className="w-full rounded-3xl bg-black border border-white/15 p-8 text-center space-y-6 shadow-2xl">
+          <div className="text-4xl"></div>
+          <div className="text-sm font-mono-tech text-white/85">Updating iOS... 99%</div>
+          <div className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
+            <div className="h-full w-[99%] bg-white" />
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setPhase('done');
+              onPunchline('laugh');
+            }}
+            className="text-xs font-mono-tech text-rose-400 hover:text-rose-300"
+          >
+            Tap Screen (Do Not Close)
+          </button>
+        </div>
+      )}
+
+      {phase === 'done' && (
+        <KineticText
+          text="Pranked! Just wanted your attention. 😂"
           effect="slam"
           className="font-display text-4xl sm:text-5xl font-extrabold text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.9)]"
         />

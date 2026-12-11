@@ -1,6 +1,6 @@
 export type ShaderTheme = 'silk' | 'bloodfog' | 'crt' | 'cyber' | 'aurora';
 export type TextEffect = 'stretch-rise' | 'type' | 'scramble' | 'slam' | 'focus-brackets';
-export type PrankMode = 'slides' | 'runaway' | 'whois' | 'crash' | 'unbox' | 'scratch' | 'captcha' | 'news' | 'swipe';
+export type PrankMode = 'slides' | 'runaway' | 'whois' | 'crash' | 'unbox' | 'scratch' | 'captcha' | 'news' | 'swipe' | 'imessage';
 
 export type SlideVisual =
   | { kind: '3d'; model: 'trophy-heart' | 'mystery-box' | 'skull-monolith' }
@@ -290,6 +290,25 @@ export const PRANK_DECKS: PrankDeck[] = [
         headline: 'Gotcha. Slide six never existed.',
         effect: 'slam',
         accentColor: '#f472b6',
+        visual: { kind: 'none' },
+        isPunchline: true,
+      },
+    ],
+  },
+  {
+    id: 'imessage-talk',
+    title: 'We Need To Talk.',
+    tag: 'IMESSAGE',
+    mode: 'imessage',
+    fontClass: 'font-sans',
+    shader: 'aurora',
+    sceneBg: 'scenes/cyber-vault.webp',
+    accent: '#38bdf8',
+    slides: [
+      {
+        headline: 'Pranked! Just wanted your attention.',
+        effect: 'slam',
+        accentColor: '#38bdf8',
         visual: { kind: 'none' },
         isPunchline: true,
       },

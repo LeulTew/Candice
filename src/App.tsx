@@ -55,13 +55,13 @@ export function App() {
   }
 
   return (
-    <div className="relative min-h-[100dvh] flex flex-col justify-between px-5 sm:px-10 lg:px-16 py-6 sm:py-10 max-w-7xl mx-auto">
-      <ShaderBackdrop theme={hoveredShader} intensity={1.35} />
+    <div className="relative min-h-[100dvh] w-full">
+      <ShaderBackdrop theme={hoveredShader} intensity={1.05} />
       <DepthParallaxStage
         sceneBg={hoveredScene}
-        fgCutout="assets/cutout-rose-uno.png"
-        bgOpacityClass="opacity-20"
+        bgOpacityClass="opacity-15"
       >
+      <div className="min-h-[100dvh] flex flex-col justify-between px-5 sm:px-10 lg:px-16 py-6 sm:py-10 max-w-7xl mx-auto">
 
       {/* Header */}
       <header className="relative z-10 flex items-center justify-between gap-2">
@@ -161,6 +161,7 @@ export function App() {
           }}
         />
       )}
+      </div>
       </DepthParallaxStage>
     </div>
   );

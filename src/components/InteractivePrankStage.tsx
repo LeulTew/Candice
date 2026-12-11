@@ -5,7 +5,7 @@ import type { PrankDeck } from '../data/pranks';
 import { KineticText } from './KineticText';
 import { ThreeStage } from './ThreeStage';
 import { ScratchCard } from './ScratchCard';
-import { BreakingNewsPrank, CaptchaTrap, FakeSwipeTrap } from './ResearchPranks';
+import { BreakingNewsPrank, CaptchaTrap, FakeSwipeTrap, IMessageTrap } from './ResearchPranks';
 import { playDodge, playFanfare, playGlitch, playLaugh, playPop, playSadTrombone, stopAllSounds } from '../utils/sound';
 
 interface InteractivePrankStageProps {
@@ -349,6 +349,7 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
       {deck.mode === 'captcha' && <CaptchaTrap onPunchline={fireConfetti} />}
       {deck.mode === 'news' && <BreakingNewsPrank onPunchline={fireConfetti} />}
       {deck.mode === 'swipe' && <FakeSwipeTrap onPunchline={fireConfetti} />}
+      {deck.mode === 'imessage' && <IMessageTrap onPunchline={fireConfetti} />}
 
       <footer className="relative z-20 flex justify-center pb-[env(safe-area-inset-bottom)]">
         <button

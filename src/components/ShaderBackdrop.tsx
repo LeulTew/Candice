@@ -58,15 +58,16 @@ void main() {
   vec3 col = vec3(0.08);
 
   if (u_mode == 0) {
-    // Vivid Iridescent Rose-Gold Silk (Shadertoy Domain Warp)
-    vec2 p = uv * 1.6 + m;
-    float q = fbm(p + vec2(t * 0.45, -t * 0.32));
-    float r = fbm(p + 2.5 * q + vec2(1.7, 9.2) + 0.35 * t);
-    float f = fbm(p + 2.2 * r);
-    vec3 base = mix(vec3(0.14, 0.04, 0.12), vec3(0.82, 0.14, 0.38), clamp(f * 1.35, 0.0, 1.0));
-    vec3 gold = vec3(1.0, 0.72, 0.48) * pow(clamp(r, 0.0, 1.0), 2.2) * 0.72;
-    vec3 rim = vec3(0.98, 0.38, 0.65) * smoothstep(0.45, 0.9, q) * 0.45;
-    col = base + gold + rim;
+    // Refined Obsidian-Velvet & Rose-Gold Liquid Silk
+    vec2 p = uv * 1.45 + m * 0.45;
+    float q = fbm(p + vec2(t * 0.35, -t * 0.25));
+    float r = fbm(p + 2.4 * q + vec2(1.7, 9.2) + 0.28 * t);
+    float f = fbm(p + 2.0 * r);
+    float ribbon = smoothstep(0.52, 0.88, r) * 0.45;
+    vec3 base = mix(vec3(0.03, 0.02, 0.05), vec3(0.24, 0.05, 0.14), clamp(f * 1.2, 0.0, 1.0));
+    vec3 gold = vec3(0.95, 0.58, 0.45) * pow(clamp(r, 0.0, 1.0), 3.2) * 0.42;
+    vec3 sheen = vec3(0.85, 0.22, 0.42) * ribbon;
+    col = base + gold + sheen;
   } else if (u_mode == 1) {
     // Blood-Moon Zombie Mist
     vec2 p = uv * 2.0 - m * 0.6;
