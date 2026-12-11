@@ -1,14 +1,24 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 interface ThreeStageProps {
   model: 'trophy-heart' | 'mystery-box' | 'skull-monolith';
   className?: string;
+  interactive?: boolean;
+  shakeTrigger?: number;
 }
 
-export function ThreeStage({ model, className = '' }: ThreeStageProps) {
+export function ThreeStage({ model, className = '', interactive = false, shakeTrigger = 0 }: ThreeStageProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const shakeRef = useRef(0);
+
+  useEffect(() => {
+    if (shakeTrigger > 0) {
+      shakeRef.current = 1.0;
+    }
+  }, [shakeTrigger]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -16,26 +26,34 @@ export function ThreeStage({ model, className = '' }: ThreeStageProps) {
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(host.clientWidth || 320, host.clientHeight || 320);
+    renderer.setSize(host.clientWidth || 360, host.clientHeight || 360);
     renderer.toneMapping = THREE.NeutralToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.35;
     host.appendChild(renderer.domElement);
 
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
     const scene = new THREE.Scene();
+    scene.environment = envTex;
+    scene.environmentIntensity = 1.35;
+
     const camera = new THREE.PerspectiveCamera(
-      38,
-      (host.clientWidth || 320) / (host.clientHeight || 320),
+      36,
+      (host.clientWidth || 360) / (host.clientHeight || 360),
       0.1,
       50
     );
-    camera.position.set(0, 0.7, 3.3);
+    camera.position.set(0, 0.55, 2.85);
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.9);
-    const key = new THREE.DirectionalLight(0xfff1f2, 2.4);
-    key.position.set(2.5, 4, 3);
-    const rim = new THREE.DirectionalLight(0xf43f5e, 2.2);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+    const key = new THREE.DirectionalLight(0xfff5f5, 2.8);
+    key.position.set(3, 4, 3);
+    const rim = new THREE.DirectionalLight(0xf43f5e, 3.2);
     rim.position.set(-3, 1.5, -2);
-    scene.add(ambient, key, rim);
+    const fill = new THREE.PointLight(0x38bdf8, 4, 10);
+    fill.position.set(2, -1.5, 2);
+    scene.add(ambient, key, rim, fill);
 
     const group = new THREE.Group();
     scene.add(group);
@@ -51,7 +69,7 @@ export function ThreeStage({ model, className = '' }: ThreeStageProps) {
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = 1.55 / maxDim;
+      const scale = 1.65 / maxDim;
       root.scale.setScalar(scale);
       root.position.sub(center.multiplyScalar(scale));
       group.add(root);
@@ -59,18 +77,40 @@ export function ThreeStage({ model, className = '' }: ThreeStageProps) {
 
     let targetX = 0;
     let targetY = 0;
-    const onPointer = (e: PointerEvent) => {
+    let dragOffset = 0;
+    let dragging = false;
+    let lastX = 0;
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (interactive && dragging) {
+        dragOffset += (e.clientX - lastX) * 0.015;
+        lastX = e.clientX;
+      }
       const nx = (e.clientX / window.innerWidth) * 2 - 1;
       const ny = (e.clientY / window.innerHeight) * 2 - 1;
-      targetY = nx * 0.45;
-      targetX = ny * 0.25;
+      targetY = nx * 0.5;
+      targetX = ny * 0.28;
     };
-    window.addEventListener('pointermove', onPointer, { passive: true });
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (!interactive) return;
+      dragging = true;
+      lastX = e.clientX;
+    };
+    const onPointerUp = () => {
+      dragging = false;
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    if (interactive) {
+      host.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointerup', onPointerUp);
+    }
 
     const onResize = () => {
       if (!host) return;
-      const w = host.clientWidth || 320;
-      const h = host.clientHeight || 320;
+      const w = host.clientWidth || 360;
+      const h = host.clientHeight || 360;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -84,9 +124,18 @@ export function ThreeStage({ model, className = '' }: ThreeStageProps) {
     const tick = () => {
       const elapsed = clock.getElapsedTime();
       if (!reduced) {
-        group.rotation.y += (elapsed * 0.55 + targetY - group.rotation.y) * 0.06;
-        group.rotation.x += (targetX - group.rotation.x) * 0.06;
-        group.position.y = Math.sin(elapsed * 1.6) * 0.07;
+        group.rotation.y += (elapsed * 0.6 + targetY + dragOffset - group.rotation.y) * 0.08;
+        group.rotation.x += (targetX - group.rotation.x) * 0.08;
+        const s = shakeRef.current;
+        if (s > 0.01) {
+          group.position.x = Math.sin(elapsed * 48) * 0.12 * s;
+          group.rotation.z = Math.cos(elapsed * 42) * 0.14 * s;
+          shakeRef.current *= 0.88;
+        } else {
+          group.position.x = 0;
+          group.rotation.z = 0;
+        }
+        group.position.y = Math.sin(elapsed * 1.8) * 0.08;
       }
       renderer.render(scene, camera);
       if (!reduced) raf = requestAnimationFrame(tick);
@@ -96,8 +145,14 @@ export function ThreeStage({ model, className = '' }: ThreeStageProps) {
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
-      window.removeEventListener('pointermove', onPointer);
+      window.removeEventListener('pointermove', onPointerMove);
+      if (interactive) {
+        host.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointerup', onPointerUp);
+      }
       window.removeEventListener('resize', onResize);
+      envTex.dispose();
+      pmrem.dispose();
       scene.traverse((obj) => {
         if ((obj as THREE.Mesh).isMesh) {
           const mesh = obj as THREE.Mesh;
@@ -109,7 +164,7 @@ export function ThreeStage({ model, className = '' }: ThreeStageProps) {
       renderer.dispose();
       if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement);
     };
-  }, [model]);
+  }, [model, interactive]);
 
   return <div ref={hostRef} className={`w-full h-full ${className}`} aria-hidden="true" />;
 }

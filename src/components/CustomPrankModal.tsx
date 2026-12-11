@@ -18,8 +18,10 @@ export function CustomPrankModal({ onClose, onLaunch }: CustomPrankModalProps) {
     id: 'custom',
     title: 'Custom Trap',
     tag: 'CUSTOM',
+    mode: 'slides',
     fontClass: 'font-serif-editorial',
     shader: 'silk',
+    sceneBg: 'scenes/hero-stage.webp',
     accent: '#fb7185',
     slides: [
       {

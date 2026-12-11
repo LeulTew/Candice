@@ -53,51 +53,57 @@ float fbm(vec2 p) {
 
 void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
-  vec2 m = (u_mouse - 0.5) * 0.45;
-  float t = u_time * 0.35;
-  vec3 col = vec3(0.03);
+  vec2 m = (u_mouse - 0.5) * 0.55;
+  float t = u_time * 0.45;
+  vec3 col = vec3(0.08);
 
   if (u_mode == 0) {
-    // Iridescent Silk (Shadertoy domain warp)
-    vec2 p = uv * 1.8 + m;
-    float q = fbm(p + vec2(t * 0.4, -t * 0.3));
-    float r = fbm(p + 2.4 * q + vec2(1.7, 9.2) + 0.3 * t);
+    // Vivid Iridescent Rose-Gold Silk (Shadertoy Domain Warp)
+    vec2 p = uv * 1.6 + m;
+    float q = fbm(p + vec2(t * 0.45, -t * 0.32));
+    float r = fbm(p + 2.5 * q + vec2(1.7, 9.2) + 0.35 * t);
     float f = fbm(p + 2.2 * r);
-    col = mix(vec3(0.04, 0.02, 0.06), vec3(0.55, 0.08, 0.24), clamp(f * 1.4, 0.0, 1.0));
-    col += vec3(0.95, 0.35, 0.48) * pow(clamp(r, 0.0, 1.0), 3.0) * 0.45;
+    vec3 base = mix(vec3(0.14, 0.04, 0.12), vec3(0.82, 0.14, 0.38), clamp(f * 1.35, 0.0, 1.0));
+    vec3 gold = vec3(1.0, 0.72, 0.48) * pow(clamp(r, 0.0, 1.0), 2.2) * 0.72;
+    vec3 rim = vec3(0.98, 0.38, 0.65) * smoothstep(0.45, 0.9, q) * 0.45;
+    col = base + gold + rim;
   } else if (u_mode == 1) {
-    // Blood-Moon Zombie Fog
-    vec2 p = uv * 2.2 - m * 0.5;
-    float f1 = fbm(p + vec2(t * 0.2, t * 0.15));
-    float f2 = fbm(p * 1.6 - vec2(t * 0.3, -t * 0.1));
-    col = mix(vec3(0.03, 0.05, 0.02), vec3(0.42, 0.03, 0.06), f1);
-    col += vec3(0.32, 0.68, 0.08) * pow(f2, 3.2) * 0.6;
+    // Blood-Moon Zombie Mist
+    vec2 p = uv * 2.0 - m * 0.6;
+    float f1 = fbm(p + vec2(t * 0.25, t * 0.18));
+    float f2 = fbm(p * 1.6 - vec2(t * 0.32, -t * 0.12));
+    float moon = smoothstep(0.42, 0.05, length(uv - vec2(0.35, 0.28)));
+    col = mix(vec3(0.06, 0.09, 0.05), vec3(0.58, 0.06, 0.12), f1);
+    col += vec3(0.45, 0.92, 0.16) * pow(f2, 2.2) * 0.65;
+    col += vec3(0.95, 0.22, 0.28) * moon * 0.55;
   } else if (u_mode == 2) {
-    // Retro CRT Plasma
-    vec2 p = uv * 2.5 + m * 0.4;
-    float v = sin(p.x * 3.0 + t * 2.0) + sin(p.y * 3.0 - t * 1.5) + sin((p.x + p.y) * 2.5 + t);
-    vec3 pal = 0.5 + 0.5 * cos(v * 0.8 + vec3(0.0, 2.1, 4.2));
-    float scan = 0.86 + 0.14 * sin(gl_FragCoord.y * 1.6);
-    col = mix(vec3(0.03, 0.03, 0.08), pal * 0.42, 0.75) * scan;
+    // Vivid Retro CRT Plasma
+    vec2 p = uv * 2.4 + m * 0.4;
+    float v = sin(p.x * 3.2 + t * 2.2) + sin(p.y * 3.2 - t * 1.6) + sin((p.x + p.y) * 2.6 + t);
+    vec3 pal = 0.5 + 0.5 * cos(v * 0.85 + vec3(0.0, 2.1, 4.2));
+    float scan = 0.88 + 0.12 * sin(gl_FragCoord.y * 1.8);
+    col = mix(vec3(0.06, 0.05, 0.16), pal * 0.72, 0.85) * scan;
   } else if (u_mode == 3) {
-    // Cyber Horizon Grid
-    vec2 p = uv + m * 0.3;
-    float glow = 0.03 / (abs(p.y + 0.15 * sin(p.x * 3.0 + t * 2.0)) + 0.03);
-    vec2 g = abs(fract(p * 6.0 - vec2(0.0, t * 1.5)) - 0.5) / fwidth(p * 6.0);
+    // Synthwave Cyber Horizon Grid
+    vec2 p = uv + m * 0.35;
+    float horizon = p.y + 0.15;
+    float glow = 0.045 / (abs(horizon + 0.08 * sin(p.x * 3.2 + t * 2.0)) + 0.035);
+    vec2 g = abs(fract(p * 5.5 - vec2(0.0, t * 1.6)) - 0.5) / fwidth(p * 5.5);
     float line = 1.0 - min(min(g.x, g.y), 1.0);
-    col = vec3(0.04, 0.02, 0.09);
-    col += vec3(0.85, 0.2, 0.95) * glow * 0.32;
-    col += vec3(0.2, 0.85, 0.95) * line * 0.14;
+    col = mix(vec3(0.08, 0.03, 0.18), vec3(0.18, 0.05, 0.32), v_uv.y);
+    col += vec3(0.96, 0.24, 0.88) * glow * 0.52;
+    col += vec3(0.18, 0.92, 0.98) * line * 0.28;
   } else {
-    // Velvet Aurora (Corporate Deck)
-    vec2 p = uv * 1.5 + m * 0.5;
-    float w = fbm(p + vec2(t * 0.25, -t * 0.2));
-    col = mix(vec3(0.02, 0.04, 0.09), vec3(0.06, 0.32, 0.55), w);
-    col += vec3(0.22, 0.78, 0.95) * pow(w, 2.8) * 0.4;
+    // Luminous Electric Aurora
+    vec2 p = uv * 1.45 + m * 0.5;
+    float w = fbm(p + vec2(t * 0.3, -t * 0.22));
+    float w2 = fbm(p * 1.8 - vec2(t * 0.2, t * 0.25));
+    col = mix(vec3(0.05, 0.09, 0.22), vec3(0.12, 0.52, 0.85), w);
+    col += vec3(0.28, 0.95, 0.82) * pow(w2, 2.1) * 0.65;
   }
 
-  float vig = 1.0 - dot(uv, uv) * 0.45;
-  col *= clamp(vig, 0.25, 1.0) * u_intensity;
+  float vig = 1.0 - dot(uv, uv) * 0.25;
+  col *= clamp(vig, 0.55, 1.05) * u_intensity;
   outColor = vec4(col, 1.0);
 }`;
 
@@ -196,7 +202,7 @@ export function ShaderBackdrop({ theme, intensity = 1.0 }: ShaderBackdropProps) 
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 -z-10 h-full w-full pointer-events-none"
+      className="fixed inset-0 z-0 h-full w-full pointer-events-none"
     />
   );
 }

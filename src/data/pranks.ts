@@ -1,5 +1,7 @@
 export type ShaderTheme = 'silk' | 'bloodfog' | 'crt' | 'cyber' | 'aurora';
 export type TextEffect = 'stretch-rise' | 'type' | 'scramble' | 'slam' | 'focus-brackets';
+export type PrankMode = 'slides' | 'runaway' | 'whois' | 'crash' | 'unbox';
+
 export type SlideVisual =
   | { kind: '3d'; model: 'trophy-heart' | 'mystery-box' | 'skull-monolith' }
   | { kind: 'cutout'; src: string; alt: string }
@@ -13,15 +15,16 @@ export interface PrankSlide {
   accentColor: string;
   visual: SlideVisual;
   isPunchline?: boolean;
-  shake?: boolean;
 }
 
 export interface PrankDeck {
   id: string;
   title: string;
   tag: string;
+  mode: PrankMode;
   fontClass: string;
   shader: ShaderTheme;
+  sceneBg: string;
   accent: string;
   slides: PrankSlide[];
 }
@@ -31,14 +34,16 @@ export const PRANK_DECKS: PrankDeck[] = [
     id: 'candice',
     title: 'Girls I Would Replace You With',
     tag: 'KEYNOTE TRAP',
+    mode: 'slides',
     fontClass: 'font-serif-editorial',
     shader: 'silk',
+    sceneBg: 'scenes/hero-stage.webp',
     accent: '#fb7185',
     slides: [
       {
         headline: 'Girls I would replace my girlfriend with',
         effect: 'stretch-rise',
-        accentColor: '#f8fafc',
+        accentColor: '#ffffff',
         visual: { kind: '3d', model: 'trophy-heart' },
       },
       {
@@ -52,195 +57,127 @@ export const PRANK_DECKS: PrankDeck[] = [
         effect: 'scramble',
         accentColor: '#fb7185',
         visual: { kind: 'cutout', src: 'assets/cutout-rose-uno.png', alt: 'Glass rose and Uno reverse card' },
-        shake: true,
       },
       {
         headline: 'Can-this dick fit in your mouth?',
         subline: 'GOTTEM',
         effect: 'slam',
-        accentColor: '#f43f5e',
+        accentColor: '#ffffff',
         visual: { kind: 'svg', variant: 'uno-card' },
         isPunchline: true,
-        shake: true,
+      },
+    ],
+  },
+  {
+    id: 'runaway',
+    title: 'Do You Forgive Me?',
+    tag: 'DODGE TRAP',
+    mode: 'runaway',
+    fontClass: 'font-arcade',
+    shader: 'crt',
+    sceneBg: 'scenes/arcade-synth.webp',
+    accent: '#22d3ee',
+    slides: [
+      {
+        headline: 'Will you forgive me for eating your fries?',
+        effect: 'scramble',
+        accentColor: '#ffffff',
+        visual: { kind: 'cutout', src: 'assets/cutout-arcade-crown.png', alt: 'Retro arcade crown' },
+      },
+    ],
+  },
+  {
+    id: 'whois',
+    title: 'New Text: "Don’t Tell Her"',
+    tag: 'LOCK SCREEN',
+    mode: 'whois',
+    fontClass: 'font-display',
+    shader: 'aurora',
+    sceneBg: 'scenes/snooping-reveal.webp',
+    accent: '#38bdf8',
+    slides: [
+      {
+        headline: 'Caught You Snooping 👀',
+        effect: 'slam',
+        accentColor: '#ffffff',
+        visual: { kind: 'none' },
+        isPunchline: true,
+      },
+    ],
+  },
+  {
+    id: 'crash',
+    title: '2026 Couple Compatibility Test',
+    tag: 'FAKE HACK',
+    mode: 'crash',
+    fontClass: 'font-mono-tech',
+    shader: 'cyber',
+    sceneBg: 'scenes/hack-matrix.webp',
+    accent: '#f43f5e',
+    slides: [
+      {
+        headline: 'Relax. Just wanted to remind you I love you.',
+        effect: 'slam',
+        accentColor: '#34d399',
+        visual: { kind: 'svg', variant: 'heart-pulse' },
+        isPunchline: true,
+      },
+    ],
+  },
+  {
+    id: 'unbox',
+    title: 'Tap To Open Your Gift',
+    tag: '3D UNBOX',
+    mode: 'unbox',
+    fontClass: 'font-display',
+    shader: 'cyber',
+    sceneBg: 'scenes/cyber-vault.webp',
+    accent: '#e879f9',
+    slides: [
+      {
+        headline: 'A lifetime supply of my bad jokes.',
+        subline: 'NO REFUNDS',
+        effect: 'slam',
+        accentColor: '#ffffff',
+        visual: { kind: 'cutout', src: 'assets/cutout-velvet-gift.png', alt: 'Luxury gift reveal' },
+        isPunchline: true,
       },
     ],
   },
   {
     id: 'breakup-horror',
     title: '3 Reasons We Are Breaking Up',
-    tag: 'ZOMBIE HORROR',
+    tag: 'HORROR DECK',
+    mode: 'slides',
     fontClass: 'font-horror',
     shader: 'bloodfog',
+    sceneBg: 'scenes/horror-moon.webp',
     accent: '#84cc16',
     slides: [
       {
         headline: '3 Reasons I Am Breaking Up With You',
         effect: 'focus-brackets',
-        accentColor: '#ef4444',
+        accentColor: '#f87171',
         visual: { kind: 'cutout', src: 'assets/cutout-skull-heart.png', alt: 'Obsidian zombie heart padlock' },
       },
       {
         headline: '1. You Are Too Cute',
         effect: 'type',
-        accentColor: '#a3e635',
+        accentColor: '#bef264',
         visual: { kind: 'none' },
       },
       {
         headline: '2. You Steal All My Hoodies',
         effect: 'scramble',
-        accentColor: '#facc15',
+        accentColor: '#fde047',
         visual: { kind: '3d', model: 'skull-monolith' },
       },
       {
         headline: '3. Pay The Hoodie Tax: Fries Now 🍟',
         effect: 'slam',
-        accentColor: '#84cc16',
+        accentColor: '#a3e635',
         visual: { kind: 'cutout', src: 'assets/cutout-skull-heart.png', alt: 'Zombie heart' },
         isPunchline: true,
-        shake: true,
-      },
-    ],
-  },
-  {
-    id: 'q4-review',
-    title: 'Girlfriend Q4 Performance Review',
-    tag: 'CORPORATE DECK',
-    fontClass: 'font-display',
-    shader: 'aurora',
-    accent: '#38bdf8',
-    slides: [
-      {
-        headline: 'Q4 Girlfriend Performance Review',
-        effect: 'stretch-rise',
-        accentColor: '#e0f2fe',
-        visual: { kind: 'svg', variant: 'kpi-chart' },
-      },
-      {
-        headline: 'Cuddles KPI: +420% YoY',
-        effect: 'type',
-        accentColor: '#38bdf8',
-        visual: { kind: '3d', model: 'trophy-heart' },
-      },
-      {
-        headline: 'Sharing Fries: Critical Deficit (-99%)',
-        effect: 'scramble',
-        accentColor: '#fb923c',
-        visual: { kind: 'svg', variant: 'kpi-chart' },
-        shake: true,
-      },
-      {
-        headline: 'Verdict: Contract Renewed Forever',
-        subline: 'SIGN HERE',
-        effect: 'slam',
-        accentColor: '#34d399',
-        visual: { kind: '3d', model: 'trophy-heart' },
-        isPunchline: true,
-      },
-    ],
-  },
-  {
-    id: 'arcade-crushes',
-    title: 'My Secret Crushes Tier List',
-    tag: '8-BIT ARCADE',
-    fontClass: 'font-arcade',
-    shader: 'crt',
-    accent: '#22d3ee',
-    slides: [
-      {
-        headline: 'SECRET CRUSHES TIER LIST',
-        effect: 'scramble',
-        accentColor: '#22d3ee',
-        visual: { kind: 'cutout', src: 'assets/cutout-arcade-crown.png', alt: 'Retro neon arcade crown' },
-      },
-      {
-        headline: 'S-TIER: NOBODY',
-        effect: 'type',
-        accentColor: '#a78bfa',
-        visual: { kind: 'none' },
-      },
-      {
-        headline: 'SS-TIER: JOE',
-        effect: 'focus-brackets',
-        accentColor: '#f472b6',
-        visual: { kind: 'cutout', src: 'assets/cutout-arcade-crown.png', alt: 'Retro neon arcade crown' },
-        shake: true,
-      },
-      {
-        headline: 'JOE MAMA.',
-        subline: 'K.O.',
-        effect: 'slam',
-        accentColor: '#facc15',
-        visual: { kind: 'cutout', src: 'assets/cutout-arcade-crown.png', alt: 'Retro neon arcade crown' },
-        isPunchline: true,
-        shake: true,
-      },
-    ],
-  },
-  {
-    id: 'anniversary-box',
-    title: 'What I Got You For Tonight',
-    tag: 'MYSTERY 3D',
-    fontClass: 'font-display',
-    shader: 'cyber',
-    accent: '#e879f9',
-    slides: [
-      {
-        headline: 'Your Surprise Gift',
-        effect: 'stretch-rise',
-        accentColor: '#f5d0fe',
-        visual: { kind: '3d', model: 'mystery-box' },
-      },
-      {
-        headline: 'Hint: Shiny, Priceless, Unforgettable',
-        effect: 'type',
-        accentColor: '#e879f9',
-        visual: { kind: 'cutout', src: 'assets/cutout-velvet-gift.png', alt: 'Luxury black gift box with holographic bow' },
-      },
-      {
-        headline: 'Tap To Unbox...',
-        effect: 'focus-brackets',
-        accentColor: '#f0abfc',
-        visual: { kind: '3d', model: 'mystery-box' },
-        shake: true,
-      },
-      {
-        headline: 'Me. Still Obsessed With You.',
-        subline: 'NO REFUNDS',
-        effect: 'slam',
-        accentColor: '#f43f5e',
-        visual: { kind: 'cutout', src: 'assets/cutout-velvet-gift.png', alt: 'Gift reveal' },
-        isPunchline: true,
-      },
-    ],
-  },
-  {
-    id: 'wendys-trap',
-    title: 'Pick Our Dinner Spot',
-    tag: 'QUICK TRAP',
-    fontClass: 'font-mono-tech',
-    shader: 'cyber',
-    accent: '#f97316',
-    slides: [
-      {
-        headline: 'Where Should We Eat Tonight?',
-        effect: 'stretch-rise',
-        accentColor: '#fed7aa',
-        visual: { kind: 'none' },
-      },
-      {
-        headline: 'Craving Wendy’s?',
-        effect: 'type',
-        accentColor: '#fb923c',
-        visual: { kind: 'svg', variant: 'uno-card' },
-      },
-      {
-        headline: 'WHEN DEEZ...',
-        subline: 'TOO SLOW',
-        effect: 'slam',
-        accentColor: '#ef4444',
-        visual: { kind: 'cutout', src: 'assets/cutout-rose-uno.png', alt: 'Uno reverse card' },
-        isPunchline: true,
-        shake: true,
       },
     ],
   },

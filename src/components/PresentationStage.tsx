@@ -5,6 +5,7 @@ import type { PrankDeck } from '../data/pranks';
 import { KineticText } from './KineticText';
 import { ThreeStage } from './ThreeStage';
 import { VectorProp } from './VectorProp';
+import { playFanfare, playPop } from '../utils/sound';
 
 interface PresentationStageProps {
   deck: PrankDeck;
@@ -22,6 +23,7 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
   const isLast = index === deck.slides.length - 1;
 
   const firePunchline = useCallback(() => {
+    playFanfare();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
     confetti({
@@ -38,6 +40,8 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
       const nxt = prev + 1;
       if (deck.slides[nxt]?.isPunchline) {
         setTimeout(firePunchline, 180);
+      } else {
+        playPop();
       }
       return nxt;
     });
@@ -116,6 +120,17 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
       }}
       className="stage-dvh relative w-full overflow-hidden flex flex-col justify-between px-5 sm:px-12 py-5 sm:py-8 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-rose-400"
     >
+      {/* Nano Banana 3 Scene Plate blended with Shadertoy */}
+      {deck.sceneBg && (
+        <img
+          src={`${import.meta.env.BASE_URL}${deck.sceneBg}`}
+          alt=""
+          aria-hidden="true"
+          className="fixed inset-0 z-0 h-full w-full object-cover opacity-55 mix-blend-screen pointer-events-none"
+        />
+      )}
+      <div aria-hidden="true" className="fixed inset-0 z-0 bg-black/30 pointer-events-none" />
+
       {/* Top Bar */}
       <header className="relative z-20 flex items-center justify-between gap-4">
         <button
@@ -185,7 +200,7 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
             key={`${deck.id}-${index}`}
             text={slide.headline}
             effect={slide.effect}
-            className={`${deck.fontClass} text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight max-w-4xl mx-auto`}
+            className={`${deck.fontClass} text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight max-w-4xl mx-auto drop-shadow-2xl`}
             style={{ color: slide.accentColor }}
           />
         </div>
@@ -204,7 +219,7 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
           <span className="hidden sm:inline">Back</span>
         </button>
 
-        <div className="text-xs font-mono-tech text-white/50">
+        <div className="text-xs font-mono-tech text-white/85 bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
           {isLast ? 'Tap replay' : 'Tap or Space'}
         </div>
 
