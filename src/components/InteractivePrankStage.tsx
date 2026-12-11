@@ -92,7 +92,7 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
             : 'opacity-55 mix-blend-screen'
         }`}
       />
-      <div aria-hidden="true" className="fixed inset-0 z-0 bg-black/45 pointer-events-none" />
+      <div aria-hidden="true" className="fixed inset-0 z-0 bg-black/35 pointer-events-none" />
 
       {/* Top Exit Bar */}
       <header className="relative z-20 flex items-center justify-between">
@@ -120,13 +120,11 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
                 alt="Arcade crown"
                 className="w-44 sm:w-56 h-auto animate-float-slow drop-shadow-2xl"
               />
-              <div className="px-6 py-4 rounded-3xl bg-black/55 backdrop-blur-md border border-white/15 shadow-2xl">
-                <KineticText
-                  text="Will you forgive me for eating your fries?"
-                  effect="scramble"
-                  className={`${deck.fontClass} text-2xl sm:text-4xl leading-snug text-white`}
-                />
-              </div>
+              <KineticText
+                text="Will you forgive me for eating your fries?"
+                effect="scramble"
+                className={`${deck.fontClass} text-2xl sm:text-4xl leading-snug text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_1px_4px_rgba(0,0,0,0.95)]`}
+              />
               <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
                 <button
                   type="button"
@@ -213,13 +211,11 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
                 alt="Golden retriever wearing sunglasses holding an Uno Reverse card"
                 className="w-full max-w-lg mx-auto rounded-3xl border-2 border-white/30 shadow-2xl"
               />
-              <div className="px-6 py-4 rounded-3xl bg-black/60 backdrop-blur-md border border-white/15 shadow-2xl">
-                <KineticText
-                  text="Caught You Snooping 👀"
-                  effect="slam"
-                  className="font-display text-4xl sm:text-6xl font-extrabold text-white"
-                />
-              </div>
+              <KineticText
+                text="Caught You Snooping 👀"
+                effect="slam"
+                className="font-display text-4xl sm:text-6xl font-extrabold text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_1px_4px_rgba(0,0,0,0.95)]"
+              />
             </div>
           )}
         </main>
@@ -309,13 +305,11 @@ export function InteractivePrankStage({ deck, onExit }: InteractivePrankStagePro
                 alt="Luxury velvet gift box"
                 className="w-52 sm:w-64 mx-auto animate-float-slow drop-shadow-2xl"
               />
-              <div className="px-6 py-4 rounded-3xl bg-black/60 backdrop-blur-md border border-white/15 shadow-2xl">
-                <KineticText
-                  text="A lifetime supply of my bad jokes. No refunds."
-                  effect="slam"
-                  className="font-display text-3xl sm:text-5xl font-extrabold text-white"
-                />
-              </div>
+              <KineticText
+                text="A lifetime supply of my bad jokes. No refunds."
+                effect="slam"
+                className="font-display text-3xl sm:text-5xl font-extrabold text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_1px_4px_rgba(0,0,0,0.95)]"
+              />
             </div>
           )}
         </main>

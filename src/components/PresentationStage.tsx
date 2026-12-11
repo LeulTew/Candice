@@ -138,7 +138,7 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
           className="fixed inset-0 z-0 h-full w-full object-cover opacity-55 mix-blend-screen pointer-events-none"
         />
       )}
-      <div aria-hidden="true" className="fixed inset-0 z-0 bg-black/50 pointer-events-none" />
+      <div aria-hidden="true" className="fixed inset-0 z-0 bg-black/35 pointer-events-none" />
 
       {/* Top Bar */}
       <header className="relative z-20 flex items-center justify-between gap-4">
@@ -193,7 +193,7 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
         )}
 
         <div
-          className="relative z-20 px-6 py-4 sm:px-9 sm:py-6 rounded-3xl bg-black/60 backdrop-blur-md border border-white/15 shadow-2xl"
+          className="relative z-20 px-2"
           style={{ transform: `translate3d(${-parallax.x * 0.25}px, ${-parallax.y * 0.25}px, 0)` }}
         >
           {slide.subline && (
@@ -209,7 +209,7 @@ export function PresentationStage({ deck, onExit }: PresentationStageProps) {
             key={`${deck.id}-${index}`}
             text={slide.headline}
             effect={slide.effect}
-            className={`${deck.fontClass} text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight max-w-4xl mx-auto drop-shadow-2xl`}
+            className={`${deck.fontClass} text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight max-w-4xl mx-auto [text-shadow:0_4px_24px_rgba(0,0,0,0.9),0_1px_4px_rgba(0,0,0,0.95)]`}
             style={{ color: slide.accentColor }}
           />
         </div>
