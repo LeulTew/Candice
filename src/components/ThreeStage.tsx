@@ -10,6 +10,31 @@ interface ThreeStageProps {
   shakeTrigger?: number;
 }
 
+const TEXTURE_SETS: Record<
+  ThreeStageProps['model'],
+  { albedo: string; normal: string; roughness?: string; repeat: number; iridescence: number }
+> = {
+  'trophy-heart': {
+    albedo: 'textures/ruby-gold-albedo.webp',
+    normal: 'textures/ruby-gold-normal.webp',
+    roughness: 'textures/ruby-gold-roughness.webp',
+    repeat: 2,
+    iridescence: 0.45,
+  },
+  'mystery-box': {
+    albedo: 'textures/velvet-holo-albedo.webp',
+    normal: 'textures/velvet-holo-normal.webp',
+    repeat: 3,
+    iridescence: 0.85,
+  },
+  'skull-monolith': {
+    albedo: 'textures/obsidian-vein-albedo.webp',
+    normal: 'textures/obsidian-vein-normal.webp',
+    repeat: 2,
+    iridescence: 0.55,
+  },
+};
+
 export function ThreeStage({ model, className = '', interactive = false, shakeTrigger = 0 }: ThreeStageProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const shakeRef = useRef(0);
@@ -36,7 +61,7 @@ export function ThreeStage({ model, className = '', interactive = false, shakeTr
 
     const scene = new THREE.Scene();
     scene.environment = envTex;
-    scene.environmentIntensity = 1.35;
+    scene.environmentIntensity = 1.45;
 
     const camera = new THREE.PerspectiveCamera(
       36,
@@ -44,7 +69,8 @@ export function ThreeStage({ model, className = '', interactive = false, shakeTr
       0.1,
       50
     );
-    camera.position.set(0, 0.55, 2.85);
+    camera.position.set(0, 0.32, 3.45);
+    camera.lookAt(0, 0, 0);
 
     const ambient = new THREE.AmbientLight(0xffffff, 0.7);
     const key = new THREE.DirectionalLight(0xfff5f5, 2.8);
@@ -59,17 +85,64 @@ export function ThreeStage({ model, className = '', interactive = false, shakeTr
     scene.add(group);
 
     let disposed = false;
+    const loadedTextures: THREE.Texture[] = [];
+    const texLoader = new THREE.TextureLoader();
+    const spec = TEXTURE_SETS[model];
+
+    const loadTex = (path: string, isSRGB: boolean) => {
+      const t = texLoader.load(`${import.meta.env.BASE_URL}${path}`);
+      // glTF 2.0 UV convention requires flipY = false
+      t.flipY = false;
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(spec.repeat, spec.repeat);
+      t.colorSpace = isSRGB ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+      loadedTextures.push(t);
+      return t;
+    };
+
+    const albedoMap = loadTex(spec.albedo, true);
+    const normalMap = loadTex(spec.normal, false);
+    const roughnessMap = spec.roughness ? loadTex(spec.roughness, false) : undefined;
+
     const loader = new GLTFLoader();
     const url = `${import.meta.env.BASE_URL}models/${model}.glb`;
 
     loader.load(url, (gltf) => {
       if (disposed) return;
       const root = gltf.scene;
+      root.traverse((obj) => {
+        if (!(obj as THREE.Mesh).isMesh) return;
+        const mesh = obj as THREE.Mesh;
+        const std = mesh.material as THREE.MeshStandardMaterial;
+        const matName = std?.name ?? '';
+        const isPrimaryBody =
+          matName.includes('ruby') || matName.includes('velvet') || matName.includes('lid') || matName.includes('obsidian');
+
+        if (isPrimaryBody && mesh.geometry.attributes.uv) {
+          const phys = new THREE.MeshPhysicalMaterial({
+            map: albedoMap,
+            normalMap,
+            normalScale: new THREE.Vector2(0.85, 0.85),
+            roughnessMap: roughnessMap ?? null,
+            roughness: roughnessMap ? 0.85 : std.roughness,
+            metalness: std.metalness,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.08,
+            iridescence: spec.iridescence,
+            emissive: std.emissive,
+            emissiveIntensity: 0.35,
+          });
+          std.dispose();
+          mesh.material = phys;
+        }
+      });
+
       const box = new THREE.Box3().setFromObject(root);
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = 1.65 / maxDim;
+      const scale = 1.42 / maxDim;
       root.scale.setScalar(scale);
       root.position.sub(center.multiplyScalar(scale));
       group.add(root);
@@ -151,6 +224,7 @@ export function ThreeStage({ model, className = '', interactive = false, shakeTr
         window.removeEventListener('pointerup', onPointerUp);
       }
       window.removeEventListener('resize', onResize);
+      loadedTextures.forEach((t) => t.dispose());
       envTex.dispose();
       pmrem.dispose();
       scene.traverse((obj) => {
